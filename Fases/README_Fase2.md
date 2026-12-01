@@ -1,3 +1,5 @@
+[⬅️ Volver al README principal](../README.md)
+
 ## Fase 2 · CNN, series de tiempo y fusión multimodal
 
 Segunda pieza del proyecto **Centinela del Café**. Se prueba si **sumar el clima reciente a la foto de la hoja** mejora la alerta: una red convolucional lee la imagen, una red recurrente pronostica la humedad con la serie diaria de NASA POWER, y una fusión combina ambas.
