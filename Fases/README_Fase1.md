@@ -1,3 +1,5 @@
+[⬅️ Volver al README principal](../README.md)
+
 ## Fase 1 · Línea base con un MLP
 
 Primera pieza del proyecto **Centinela del Café**: una alerta temprana de hojas de café enfermas (roya o ácaro rojo) frente a hojas sanas. Esta fase fija una **línea base honesta** con la información más sencilla posible: 12 números de color por foto y un perceptrón multicapa (MLP) en PyTorch.
