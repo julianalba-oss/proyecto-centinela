@@ -4,8 +4,6 @@
 
 Segunda pieza del proyecto **Centinela del Café**. Se prueba si **sumar el clima reciente a la foto de la hoja** mejora la alerta: una red convolucional lee la imagen, una red recurrente pronostica la humedad con la serie diaria de NASA POWER, y una fusión combina ambas.
 
-**Autores:** Julián Alba, Andrea Olarte, Angie Rojas · Profundización I: Redes Neuronales (EA-N-F-004), Maestría en Ciencia de Datos, Universidad Santo Tomás.
-
 ### Resumen
 
 - La red de imágenes (EfficientNet-B0 con ajuste fino) separa hoja sana de enferma con **AUC 0,931** (IC95 % 0,883–0,968), frente a 0,639 del MLP de color de la Fase 1.
