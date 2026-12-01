@@ -4,8 +4,6 @@
 
 Primera pieza del proyecto **Centinela del Café**: una alerta temprana de hojas de café enfermas (roya o ácaro rojo) frente a hojas sanas. Esta fase fija una **línea base honesta** con la información más sencilla posible: 12 números de color por foto y un perceptrón multicapa (MLP) en PyTorch.
 
-**Autores:** Julián Alba, Andrea Olarte, Angie Rojas · Deep Learning (EA-N-F-004), Maestría en Ciencia de Datos, Universidad Santo Tomás.
-
 ### Datos
 
 - **RoCoLe** (Parraga-Alava et al., 2019, CC BY 4.0): 1.560 fotos de hojas de café robusta de 390 plantas (4 fotos por planta). No es un conjunto de Kaggle.
