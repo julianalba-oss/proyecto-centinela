@@ -1,3 +1,5 @@
+[⬅️ Volver al README principal](../README.md)
+
 ## Fase 3 · Flujo de datos y despliegue
 
 Industrialización de la rama visual del proyecto **Centinela del Café** para que corra sin conexión en una tablet de campo. Se clasifica una hoja como **sana** o con **roya** (RoCoLe) con una ResNet-18, y se deja el pronóstico de humedad (GRU, con datos de NASA POWER) detrás de una API opcional.
