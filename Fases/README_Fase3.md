@@ -4,8 +4,6 @@
 
 Industrialización de la rama visual del proyecto **Centinela del Café** para que corra sin conexión en una tablet de campo. Se clasifica una hoja como **sana** o con **roya** (RoCoLe) con una ResNet-18, y se deja el pronóstico de humedad (GRU, con datos de NASA POWER) detrás de una API opcional.
 
-**Autores:** Julián Alba, Andrea Olarte, Angie Rojas · Profundización I: Redes Neuronales (EA-N-F-004), Maestría en Ciencia de Datos, Universidad Santo Tomás.
-
 > Todas las cifras provienen de una sola corrida en Google Colab gratuito (GPU Tesla T4, 14,6 GB de VRAM, 12,7 GB de RAM), con una semilla de entrenamiento.
 
 ### Datos
