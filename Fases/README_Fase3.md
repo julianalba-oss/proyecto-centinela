@@ -1,10 +1,10 @@
-[⬅️ Volver al README principal](../README.md)
-
 ## Fase 3 · Flujo de datos y despliegue
 
 Industrialización de la rama visual del proyecto **Centinela del Café** para que corra sin conexión en una tablet de campo. Se clasifica una hoja como **sana** o con **roya** (RoCoLe) con una ResNet-18, y se deja el pronóstico de humedad (GRU, con datos de NASA POWER) detrás de una API opcional.
 
-> Todas las cifras provienen de una sola corrida en Google Colab gratuito (GPU Tesla T4, 14,6 GB de VRAM, 12,7 GB de RAM), con una semilla de entrenamiento.
+**Autores:** Julián Alba, Andrea Olarte, Angie Rojas · Profundización I: Redes Neuronales (EA-N-F-004), Maestría en Ciencia de Datos, Universidad Santo Tomás.
+
+> Las cifras de memoria y de calidad provienen de una sola corrida en Google Colab gratuito (GPU Tesla T4, 14,6 GB de VRAM, 12,7 GB de RAM), con una semilla de entrenamiento. Las cifras de tiempo (imágenes por segundo, segundos por época y latencia) varían entre ejecuciones; aquí se reportan las del cuaderno entregado.
 
 ### Datos
 
@@ -18,10 +18,10 @@ El mismo flujo se implementó en PyTorch (`DataLoader`) y en `tf.data`, con cinc
 
 | Pipeline | Imágenes/s (2.ª pasada) | Aceleración |
 |---|---|---|
-| PyTorch básico | 70,4 | 1,00× |
-| PyTorch optimizado (caché, workers, prefetch) | 133,3 | **1,89×** |
-| tf.data básico | 94,1 | 1,00× |
-| tf.data optimizado (caché, prefetch, AUTOTUNE) | 120,7 | **1,28×** |
+| PyTorch básico | 99,5 | 1,00× |
+| PyTorch optimizado (caché, workers, prefetch) | 136,9 | **1,38×** |
+| tf.data básico | 79,5 | 1,00× |
+| tf.data optimizado (caché, prefetch, AUTOTUNE) | 144,1 | **1,81×** |
 
 ### Entrenamiento en GPU
 
@@ -30,9 +30,9 @@ ResNet-18 preentrenada en ImageNet, 15 épocas, lote de 64, AdamW, precisión mi
 | Precisión | Memoria pico | Lote máximo | Segundos por época |
 |---|---|---|---|
 | FP32 | 1.614 MB | 512 | 9,2 |
-| Mixta (FP16) | 1.010 MB (−37 %) | 1.024 | 10,0 |
+| Mixta (FP16) | 1.010 MB (−37 %) | 1.024 | 8,6 |
 
-La precisión mixta ahorró memoria, **pero no aceleró el entrenamiento**. El error de memoria (OOM) se provocó a propósito al buscar el lote máximo y se recuperó capturando `torch.cuda.OutOfMemoryError`, liberando caché y reduciendo el lote; el entrenamiento principal no tuvo ninguno.
+La precisión mixta ahorró memoria, **pero no mostró una ganancia de velocidad demostrada** (8,6 s frente a 9,2 s por época en la última corrida; 10,0 s frente a 9,2 s en una previa). El error de memoria (OOM) se provocó a propósito al buscar el lote máximo y se recuperó capturando `torch.cuda.OutOfMemoryError`, liberando caché y reduciendo el lote; el entrenamiento principal no tuvo ninguno.
 
 ### Resultado en prueba (211 fotos, FP32)
 
@@ -51,11 +51,11 @@ Cuantización estática **INT8** (ONNX Runtime, formato QDQ, calibrada con 100 f
 
 | Modelo | Tamaño | Latencia mediana | AUC | Recall de roya |
 |---|---|---|---|---|
-| PyTorch FP32 (`.pth`) | 42,71 MB | 67,2 ms | 0,949 | 0,821 |
-| ONNX FP32 | 42,63 MB | 49,7 ms | 0,949 | 0,821 |
-| **ONNX INT8** | **10,77 MB** | **24,2 ms** | 0,951 | 0,842 |
+| PyTorch FP32 (`.pth`) | 42,71 MB | 52,9 ms | 0,949 | 0,821 |
+| ONNX FP32 | 42,63 MB | 34,4 ms | 0,949 | 0,821 |
+| **ONNX INT8** | **10,77 MB** | **23,1 ms** | 0,951 | 0,842 |
 
-El INT8 es 4,0 veces más pequeño y 2,8 veces más rápido que el modelo PyTorch. La diferencia de AUC está dentro del ruido: se concluye que **no empeora**, no que mejora. En 6 de 211 fotos la versión comprimida decide distinto (97,2 % de coincidencia). Latencias medidas en la CPU de Colab con un hilo, no en una tablet real.
+El INT8 es 4,0 veces más pequeño y 2,3 veces más rápido que el modelo PyTorch (en una corrida previa, 2,8 veces). La diferencia de AUC está dentro del ruido: se concluye que **no empeora**, no que mejora. En 6 de 211 fotos la versión comprimida decide distinto (97,2 % de coincidencia). Latencias medidas en la CPU de Colab con un hilo, no en una tablet real.
 
 ### Ruta de despliegue
 
