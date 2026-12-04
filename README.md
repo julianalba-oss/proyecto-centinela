@@ -63,7 +63,7 @@ El sistema evolucionó desde un modelo tabular de referencia hasta un modelo vis
 | **Paquete Completo Fase 2 (ZIP)** | Experimentos CNN, series climáticas, fusión multimodal y reportes. | [☁️ Descargar Fase 2 (OneDrive)](./documentos/Centinela_Fase2.zip) |
 | **Fase 2 — Carpeta Figuras** | Gráficas de entrenamiento, curvas ROC/PR, matrices de confusión y mapas de calor Grad-CAM. | [🖼️ Descargar Figuras (OneDrive)](https://usantotomaseduco-my.sharepoint.com/:u:/g/personal/prof_espsig_usta_edu_co/IQC1X_3fxW50T7PEOGaOaih9Adz0eJOPqRfZoDFiLYo1VSM?e=dTPAZ5) |
 | **Fase 2 — Carpeta Pesos** | Modelos entrenados y *checkpoints* serializados (CNN, GRU y arquitectura de fusión multimodal). | [⚖️ Descargar Pesos (OneDrive)](https://usantotomaseduco-my.sharepoint.com/:u:/g/personal/prof_espsig_usta_edu_co/IQBRQs2OQs6vQI9haO1ApnUiAbAXiTYG8UJEK6UCtNkgiIE?e=s7YElc) |
-| **Fase 3 — Notebook y Artefactos** | `Centinela_Fase3.ipynb`, modelos (`resnet18_sana_roya.pth`, `resnet18_sana_roya_int8.onnx`), API Flask (`servicio/`), informe y bitácora. | [🚀 Descargar Fase 3]([./Fases/README_Fase3.md](https://usantotomaseduco-my.sharepoint.com/:u:/g/personal/prof_espsig_usta_edu_co/IQDmevHe1UICRYIHu4RpZWuhAcp0wiNJn_0KLeLtBLkae3w?e=dnojIe) |
+| **Fase 3 — Notebook y Artefactos** | `Centinela_Fase3.ipynb`, modelos (`resnet18_sana_roya.pth`, `resnet18_sana_roya_int8.onnx`), API Flask (`servicio/`), informe y bitácora. | [🚀 Descargar Fase 3 (Onedrive)](https://usantotomaseduco-my.sharepoint.com/:u:/g/personal/prof_espsig_usta_edu_co/IQDmevHe1UICRYIHu4RpZWuhAcp0wiNJn_0KLeLtBLkae3w?e=dnojIe) |
 
 ```text
 Proyecto-centinela/
